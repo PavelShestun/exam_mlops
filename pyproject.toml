@@ -49,7 +49,9 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
-
+markers = [
+    "integration: tests that touch MLflow SQLite store and artifact serialization",
+]
 
 
 [tool.ty.environment]
