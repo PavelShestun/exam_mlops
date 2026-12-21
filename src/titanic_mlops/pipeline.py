@@ -7,8 +7,18 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from titanic_mlops.data import CATEGORICAL_FEATURES, NUMERIC_FEATURES
 
 
-def build_pipeline(alpha: float = 1.0, max_iter: int = 1000) -> Pipeline:
+def build_pipeline(
+    alpha: float = 1.0,
+    max_iter: int = 1000,
+    numeric_features: list[str] | None = None,
+    categorical_features: list[str] | None = None,
+) -> Pipeline:
     """Build the preprocessing and logistic regression pipeline for Titanic data."""
+    num_cols = NUMERIC_FEATURES if numeric_features is None else numeric_features
+    cat_cols = (
+        CATEGORICAL_FEATURES if categorical_features is None else categorical_features
+    )
+
     numeric = Pipeline(
         [
             ("imputer", SimpleImputer(strategy="median")),
@@ -23,8 +33,8 @@ def build_pipeline(alpha: float = 1.0, max_iter: int = 1000) -> Pipeline:
     )
     preprocessor = ColumnTransformer(
         [
-            ("num", numeric, NUMERIC_FEATURES),
-            ("cat", categorical, CATEGORICAL_FEATURES),
+            ("num", numeric, num_cols),
+            ("cat", categorical, cat_cols),
         ]
     )
     return Pipeline(
