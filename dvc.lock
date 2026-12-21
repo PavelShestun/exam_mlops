@@ -1,0 +1,27 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run --no-sync python -m titanic_mlops.prepare
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 2e92afb04cc1088e96c965b66ea57b1b.dir
+      size: 93081
+      nfiles: 3
+    - path: src/titanic_mlops/features.py
+      hash: md5
+      md5: 302e152c6ff3e3524d8be6cdefdf0a82
+      size: 1411
+    - path: src/titanic_mlops/prepare.py
+      hash: md5
+      md5: fbca419b599333f8ce525c067f73ad0e
+      size: 1090
+    outs:
+    - path: data/processed/test_features.csv
+      hash: md5
+      md5: 267a4424b9dfa228c1792683c772c08f
+      size: 35899
+    - path: data/processed/train_features.csv
+      hash: md5
+      md5: d3575ceeee2d04aaea7d261560d46ff0
+      size: 76673

@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+
 from titanic_mlops.features import add_titanic_features, extract_title
 
 
