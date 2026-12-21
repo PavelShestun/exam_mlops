@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+
+.pytest_cache/
+.ruff_cache/
+
+
+# Local artifacts & MLflow
+/models/*
+!/models/.gitkeep
+mlruns/
+mlflow.db
+
+
+# Secrets
+.env
+kaggle.json
+access_token
