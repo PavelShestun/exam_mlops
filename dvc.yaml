@@ -1,0 +1,10 @@
+stages:
+  prepare:
+    cmd: uv run --no-sync python -m titanic_mlops.prepare
+    deps:
+      - src/titanic_mlops/features.py
+      - src/titanic_mlops/prepare.py
+      - data/raw
+    outs:
+      - data/processed/train_features.csv
+      - data/processed/test_features.csv
