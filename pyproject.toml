@@ -24,6 +24,7 @@ build-backend = "uv_build"
 data = [
     "dvc>=3.67.1",
     "kaggle>=2.2.5",
+    "six>=1.17.0",
 ]
 dev = [
     "pytest>=9.2.0",
